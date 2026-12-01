@@ -26,13 +26,13 @@ jobs:
           docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-demo:${{ steps.meta.outputs.TAG }} .
 
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: "${{ secrets.DOCKERHUB_USERNAME }}/devops-demo:${{ steps.meta.outputs.TAG }}"
-          format: "table"
-          exit-code: "1"
-          ignore-unfixed: true
-          severity: "CRITICAL,HIGH"
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --exit-code 1 \
+            --ignore-unfixed \
+            --severity CRITICAL,HIGH \
+            ${{ secrets.DOCKERHUB_USERNAME }}/devops-demo:${{ steps.meta.outputs.TAG }}
 
       - name: Login & Push to DockerHub
         run: |
