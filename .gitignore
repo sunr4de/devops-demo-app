@@ -1,0 +1,16 @@
+cat << 'EOF' > .gitignore
+.venv/
+__pycache__/
+*.pyc
+EOF
+
+git init -b main
+git config user.name "sunr4de"
+git config user.email "sunr4de@gmail.com"
+
+git checkout -b feat/init
+git add .
+git commit -m "feat: initial FastAPI app and smoke test"
+
+git remote add origin https://github.com/sunr4de/devops-demo-app.git
+git push -u origin feat/init
