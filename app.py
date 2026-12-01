@@ -1,7 +1,10 @@
 import os
 from fastapi import FastAPI, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
+
 APP_VERSION = os.getenv("APP_VERSION", "0.1.0")
 FAIL_MODE = os.getenv("FAIL_MODE", "false").lower() == "true"
 
